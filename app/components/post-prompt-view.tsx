@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { UNTITLED_PROJECT } from "@/lib/project/project-document";
 import { useProject } from "@/lib/project/use-project";
+import UserProfile from "./user-profile";
 import { EditorToolbar } from "./editor-toolbar";
 import Canvas from "./canvas/canvas";
 import { CanvasVersionBanner } from "./canvas/canvas-version-banner";
@@ -57,7 +58,14 @@ export default function PostPromptView() {
 										placement === "right" && "pr-0.5",
 									)}
 								>
-									<ProjectTitle />
+									<div className="flex items-start justify-between gap-3">
+										<div className="min-w-0 flex-1">
+											<ProjectTitle />
+										</div>
+										<div className="shrink-0">
+											<UserProfile />
+										</div>
+									</div>
 									<AssetCanvasStrip />
 									<CanvasEmptyState />
 									<Canvas />

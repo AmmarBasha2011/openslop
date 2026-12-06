@@ -51,10 +51,6 @@ vi.mock("../sloppy/sloppy-provider", () => ({
 
 vi.mock("../player/export-button", () => ({ ExportButton: () => null }));
 
-vi.mock("../user-profile", () => ({
-	default: () => <div data-testid="account-avatar" />,
-}));
-
 const container = document.body.appendChild(document.createElement("div"));
 let root: Root;
 
@@ -138,18 +134,6 @@ describe("EditorToolbar cancellation", () => {
 	it("shows no cancel action when neither operation is active", () => {
 		renderToolbar();
 		expect(container.querySelector('button[aria-label^="Cancel "]')).toBeNull();
-	});
-});
-
-describe("EditorToolbar account avatar", () => {
-	it("renders the avatar as the first item of the toolbar row", () => {
-		renderToolbar();
-		const avatar = container.querySelector('[data-testid="account-avatar"]');
-		expect(avatar).not.toBeNull();
-		const row = avatar?.parentElement;
-		expect(row?.className).toContain("grid");
-		expect(row?.firstElementChild).toBe(avatar);
-		expect(row?.querySelector('nav[aria-label="Breadcrumb"]')).not.toBeNull();
 	});
 });
 
